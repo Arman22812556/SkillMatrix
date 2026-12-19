@@ -1,0 +1,17 @@
+.env
+.env.*
+*.db
+*.db-*
+*.sqlite*
+.venv/
+node_modules/
+dist/
+__pycache__/
+.pytest_cache/
+research/
+*.log
+*.pyc
+.vscode/
+.idea/
+~$*
+

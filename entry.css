@@ -1,0 +1,93 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: Rim · nav: top bar · signature: profile requirements · v2.0.0 */
+/* Hallmark · pre-emit critique: wide work area, legible labels, no nested scrolling */
+:root{--signal:#064bf0;--frost:color-mix(in srgb,var(--paper) 34%,transparent)}
+.entry.shell{--gutter:clamp(20px,4.2vw,128px);max-width:3040px;padding-inline:var(--gutter)}
+.entry .mast{height:clamp(68px,9svh,116px);border:0}
+.entry .brand{font-size:clamp(25px,1.8vw,48px)}
+.entryTools{font-size:clamp(16px,1vw,28px)}
+.entryTools button svg{width:1.35em;height:1.35em}
+.entry .setup{max-width:none;grid-template-columns:minmax(0,40fr) minmax(0,60fr);gap:var(--gutter);margin:0 auto;padding-bottom:min(3vh,var(--gutter));align-items:stretch}
+.entry .picker{align-self:center;padding-block:4vh;font-size:clamp(16px,1.14vw,32px)}
+.entry .intro h1{font-size:clamp(42px,min(4.35vw,8svh),120px);line-height:1.02;letter-spacing:-.052em;margin-bottom:2vh}
+.entry .intro .picker{padding-block:12px}
+.entry .intro .launch{margin-top:2vh}
+.quickLessons{margin-top:3vh}
+.quickLessons .line{margin-bottom:12px}
+.quickLessons h2{font-size:1.15em}
+.quickLessons button{font-size:.92em}
+.quickLesson{display:grid;grid-template-columns:5.6em minmax(0,1fr) auto;gap:12px;border-top:1px solid var(--line);width:100%;text-align:left;padding-block:.72em}
+.quickLesson span{color:var(--sub)}
+.quickLesson svg{color:var(--v)}
+.quickLesson:hover span{color:inherit}
+.lessonSteps:has(>span:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:520px){.entry .entryTools{flex-wrap:wrap;justify-content:flex-end}.quickLesson{grid-template-columns:minmax(0,1fr) auto;gap:4px}.quickLesson svg{grid-column:2;grid-row:1/3}.quickLesson span{grid-column:1}.lessonSteps:has(>span:nth-child(3):last-child){font-size:12px}}
+.entry .picker>p{max-width:33em;margin:0 0 1em;text-wrap:pretty;line-height:1.48}
+.entry .picker>p:first-of-type{color:var(--fg);font-size:1.15em}
+.launch{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin:4vh 0 12px}
+.checkActions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.checkActions .begin{flex:1 1 auto;width:auto;margin:0}
+.entry .resetDraft{color:var(--sub);padding:8px 16px;min-height:44px;border:1px solid var(--line);border-radius:4px}
+.entry .resetDraft:hover{color:var(--red);border-color:currentColor}
+.entry .resetDraft svg{width:1em;height:1em}
+@media(max-width:680px){.entry .checkActions .begin,.entry .resetDraft{width:100%}}
+.entry .primary{padding:1em 1.65em;font-size:1em}
+.entry .picker small{font-size:.87em}
+.entry .selecting h1{font-size:clamp(32px,3vw,80px);margin-bottom:4vh}
+.entry .picker legend{font-size:1em;padding-bottom:12px}
+.entry .track{justify-content:start;gap:1em;padding:.8em .4em}
+.entry .track svg{width:1.45em;height:1.45em}
+.entry .track[aria-pressed=true]{color:var(--v)}
+.entry .track .radio{margin-left:auto;width:1em;height:1em}
+.entry .track b{font-size:1.12em}
+.entry .picker .tabs button{padding:.75em 0;font-size:1em}
+.entry .targets{display:flex;flex-direction:column;justify-content:center;min-height:min(calc(100svh - clamp(68px,9svh,116px) - min(3vh,var(--gutter))),60vw);padding:clamp(24px,2.4vw,80px);background:var(--signal);color:var(--paper);font-size:clamp(16px,1.08vw,32px)}
+.entry .targets h2{color:inherit;font-size:1.85em}
+.targets .togglePlot{font-size:.95em;min-height:44px}
+.targets button:hover{text-decoration:underline;color:inherit}
+.targets button:focus-visible{outline-color:currentColor}
+.targets p{font-size:1em;color:inherit;margin:8px 0 16px}
+.plot{display:block;width:100%;margin:auto;min-height:0;max-height:56svh}
+.plotFoot{border-top:1px solid var(--frost);display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:16px;padding-top:1.2em;flex-wrap:wrap;font-size:.94em}
+.plotFoot b{font-size:1.35em;margin-right:.18em}
+.entry .targetRows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2em;overflow:visible;max-height:none;margin:auto 0}
+.entry .targetRows.compactOnly{display:none}
+.entry .target{border-color:var(--frost);font-size:.95em;gap:8px;min-height:38px;grid-template-columns:minmax(0,1fr) 24% 1.7em;padding:.45em 0}
+.entry .target b{font-size:1em}
+.entry .target meter{background:var(--frost)}
+.entry .target meter::-webkit-meter-bar{background:transparent}
+.entry .target meter::-webkit-meter-optimum-value{background:var(--paper)}
+.entry .target meter::-moz-meter-bar{background:var(--paper)}
+@media(min-width:1001px) and (max-height:820px){
+ .entry .picker{padding-block:12px}.entry .picker fieldset{margin-bottom:16px}.entry .track{padding-block:.55em}
+ .entry .targets{padding-block:20px}.entry .plotFoot{padding-top:12px}.entry .selecting h1{margin-bottom:20px}
+}
+@media(max-width:1000px){
+ .entry .setup{grid-template-columns:minmax(0,1fr);max-width:800px}
+ .entry .picker{padding:20px 0 0}
+ .entry .intro h1{font-size:clamp(38px,8.7vw,76px);margin-bottom:24px}
+ .entry .intro h1 br:first-of-type{display:none}
+ 
+ .entry .targets{min-height:0}.entry .picker>p{max-width:42em}
+ .entry .launch{margin-top:24px}.entry .selecting h1{margin-bottom:24px}
+}
+@media(max-width:680px){
+ .entry .intro h1 br:first-of-type{display:block}
+ .entry .targets{padding:20px}
+ .entry .targets h2{font-size:1.4em}
+ .entry .plot,.entry .togglePlot{display:none}
+ .entry .targetRows,.entry .targetRows.compactOnly{display:grid;grid-template-columns:minmax(0,1fr)}
+ .entry .plotFoot{order:-1;border:none;margin:0 0 16px;padding:0;gap:8px;justify-content:flex-start}
+ .entry .plotFoot b{font-size:1em}
+ .entry .targets .line,.entry .targets p{order:-2}
+ .entry .primary{width:100%}.entry .launch{gap:12px}
+ .entry .track{padding-inline:0;gap:12px}
+ .entryTools{gap:8px;font-size:14px}.entry .mast{height:auto;min-height:64px;flex-wrap:wrap}
+ .entry .brand{font-size:21px}.entryTools button{font-size:inherit;gap:4px;min-width:28px}
+ .entry .picker{padding-top:12px}.entry .picker legend{padding-bottom:8px}
+ .entry .picker fieldset{margin-bottom:16px}
+}
+@media(max-width:410px){.entry .intro h1{font-size:10.4vw}.entry .selecting h1{font-size:28px}.entry .entryTools button svg:not(:only-child){display:none}}
+@media screen and (min-width:1600px){
+ .shell:not(.entry){max-width:2960px;zoom:clamp(1,calc(100vi / 1600px),1.75)}
+}
+

@@ -1,0 +1,24 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: matrix
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Run setup first}
+    volumes:
+      - data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U matrix"]
+      interval: 3s
+      retries: 30
+  app:
+    build: .
+    ports: ["127.0.0.1:8765:8765"]
+    environment:
+      DATABASE_URL: postgresql+psycopg://matrix:${DB_PASSWORD}@db/matrix
+      JWT_KEY: ${JWT_KEY}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  data:

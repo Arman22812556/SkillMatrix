@@ -1,0 +1,57 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: Rim · nav: top bar · signature: lesson review */
+/* Hallmark · pre-emit critique: align stage names and keep long answers readable */
+.learningLead{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px clamp(16px,2vw,40px);margin-bottom:32px;background:var(--raised)}
+.learningLead h2{margin:8px 0;font-size:clamp(22px,1.8vw,32px);text-wrap:balance}
+.learningLead p{margin:0;max-width:72ch}
+.learningLead button{flex:none}
+.courses,.lesson,.view17{max-width:1100px;margin-inline:auto}
+.courses>.line{margin:16px 0}
+.courseRow{width:100%;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto;gap:16px;text-align:left;padding:16px 8px;border-top:1px solid var(--line)}
+.courseRow:hover,.lesson .option:hover{background:var(--raised)}
+.courseRow small{margin-top:4px}
+.courseRow>span:nth-child(3){color:var(--v)}
+.lesson{padding-bottom:32px}
+.lessonSteps,.comparison{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-block:24px}
+.lessonSteps span{text-align:center;border-bottom:2px solid var(--line);padding-bottom:12px;color:var(--sub)}
+.lessonSteps [aria-current]{color:var(--v);font-weight:600;border-color:currentColor}
+.lesson article{max-width:820px;margin:32px auto}
+.lesson article>h2{font-size:clamp(22px,2vw,32px);margin:24px 0;white-space:pre-line;line-height:1.28;text-wrap:pretty}
+.lesson article>p,.lesson details p{font-size:18px;line-height:1.65;color:var(--fg)}
+.lesson article>h3{margin-top:24px}
+.lesson .worked,.studyFeedback,.comparison{padding:20px;background:var(--raised)}
+.lesson .mistakes{margin-bottom:20px}
+.lesson .mistakes b,.studyFeedback p{white-space:pre-line;display:block;margin:12px 0}
+.lesson .primary,.lesson details{margin-top:20px}
+.lesson summary{font-weight:600;cursor:pointer}
+.lesson progress{margin-top:12px}
+.lesson .option{padding:12px 8px;align-items:center}
+.lesson .option[aria-pressed=true]{color:var(--v);background:var(--raised)}
+.lesson .option[aria-pressed=true] .num{background:var(--button);color:var(--paper)}
+.lesson code{font:inherit;text-align:left;overflow-wrap:anywhere;min-width:0}
+.studyFeedback{margin-top:16px}
+.studyFeedback p{margin-bottom:0}
+.comparison{grid-template-columns:1fr 1fr 1.4fr}
+.comparison b{display:block;font-size:22px;margin-top:8px;font-variant-numeric:tabular-nums}
+@media(min-width:1051px) and (max-width:1440px){
+ .mast .actions button span{display:none}
+ .mast nav{gap:16px}
+ .mast .actions button:not(.avatar){padding-inline:8px}
+ .mast nav button{font-size:14px}
+}
+@media(max-width:800px){
+ .learningLead{align-items:stretch;flex-direction:column;gap:16px}
+ .courseRow{grid-template-columns:minmax(0,1fr) auto;gap:8px 16px}
+ .courseRow svg{justify-self:end}
+ .comparison{grid-template-columns:1fr 1fr}
+ .comparison>div:last-child{grid-column:1/-1}
+ .lessonSteps{gap:8px;font-size:14px}
+ .lesson article>p,.lesson details p{font-size:16px}
+}
+@media(max-width:520px){
+ .lessonSteps{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .lessonSteps span{padding-bottom:8px}
+ .lesson .primary{width:100%}
+ .lesson .option{gap:8px}
+ .comparison{padding:12px}.comparison b{font-size:18px}
+ .lesson article{margin-top:20px}
+}
